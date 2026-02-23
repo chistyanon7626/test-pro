@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Application Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Geist:wght@100..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Manrope:wght@200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body class="bg-[#F8FAFC] min-h-screen transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 pt-14">
+      <!-- Header -->
+      <header class="flex flex-col">
+        <div class="mx-auto w-full">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold text-[32px] text-[#002c5c]">
+              Job Application Tracker
+            </h2>
+         
+          </div>
+
+          <!-- Job Application Tracker card-->
+          <div
+            id="cards-container"
+            class="mt-5 grid gap-5 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 auto-rows-fr"
+          >
+            <div
+              class="card bg-base-100 shadow-sm flex flex-col justify-center p-5"
+            >
+              <h2 class="card-title text-[#002c5c]">Interviews</h2>
+              <p
+                id="interviews-counter"
+                class="text-[#10b981] font-bold text-2xl"
+              >
+                0
+              </p>
+            </div>
+            <div
+              class="card bg-base-100 shadow-sm flex flex-col justify-center p-5"
+            >
+              <h2 class="card-title text-[#002c5c]">Total</h2>
+              <p id="total-counter" class="text-[#002c5c] font-bold text-2xl">
+                8
+              </p>
+            </div>
+            <div
+              class="card bg-base-100 shadow-sm flex flex-col justify-center p-5"
+            >
+              <h2 class="card-title text-[#002c5c]">Rejected</h2>
+              <p id="rejected-counter" class="text-red-600 font-bold text-2xl">
+                0
+              </p>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <hr class="my-8 border-t-2 border-[#E6E7E9]" />
+
+      <!-- Available Jobs Section -->
+      <section class="w-full">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="font-semibold text-[#002C5C] text-[20px]">
+            Available Jobs
+          </h2>
+          <p><span id="job-count-label">8</span> jobs</p>
+        </div>
+
+        <!--Available Jobs Buttons -->
+        <div class="flex flex-wrap gap-2">
+          <button class="btn btn-outline btn-accent" data-filter="all">
+            All
+          </button>
+          <button class="btn btn-outline btn-warning" data-filter="interviewed">
+            Interviewed
+          </button>
+          <button class="btn btn-outline btn-error" data-filter="rejected">
+            Rejected
+          </button>
+        </div>
+      </section>
+      <!--Available Jobs Buttons -->
+      <section class="w-full pt-4 space-y-4 ">
+        <div
+          id="empty-message"
+          class=" flex hidden bg-white flex-col items-center justify-center py-10 w-full col-span-full "
+        >
+          <img
+            src="./jobs.png"
+            alt="No jobs"
+            class="w-32 h-32 mb-4  "
+          />
+          <h3 class="text-xl font-bold text-[#002c5c]">No jobs available</h3>
+          <p class="text-gray-500">Check back soon for new job opportunities</p>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card bg-base-100 w-full shadow-sm">
+          <div class="card-body">
+            <h2
+              class="card-title flex justify-between font-semibold text-[18px] text-[#002C5C]"
+            >
+              Mobile First Corp
+              <button class="btn btn-circle btn-outline btn-error delete-btn">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </h2>
+            <p class="text-[#64748B]">React Native Developer</p>
+            <p class="text-[14px] text-[#64748B]">
+              Remote • Full-time • $130,000 - $175,000
+            </p>
+            <div>
+              <button
+                class="status-label py-2 px-3 bg-[#EEF4FF] font-medium text-[#002C5C]"
+              >
+                Not Applied
+              </button>
+            </div>
+            <p class="text-[14px] text-[#323B49]">
+              Build cross-platform mobile applications using React Native. Work
+              on products used by millions of users worldwide.
+            </p>
+            <div class="card-actions justify-start">
+              <button class="btn btn-outline btn-accent action-btn">
+                Interview
+              </button>
+              <button class="btn btn-outline btn-error action-btn">
+                Rejected
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="./script/script.js"></script>
+  </body>
+</html>
